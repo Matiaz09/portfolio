@@ -76,15 +76,11 @@
     h2 { font-size: clamp(3rem, 6.4vw, 6rem); line-height: .86; letter-spacing: -.09em; margin: 14px 0 0; }
     .section-note { color: var(--muted); max-width: 390px; margin: 0; font-size: 1rem; }
     .about-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 60px; }
-    .about-mark { min-height: 300px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font-size: clamp(5rem, 10vw, 9rem); font-weight: 700; letter-spacing: -.12em; }
-    .about-text { font-size: clamp(1.2rem, 2vw, 1.6rem); max-width: 700px; }
+    .about-mark { aspect-ratio: 1; overflow: hidden; border: 1px solid var(--text); background: var(--surface); align-self: start; }
+    .about-mark img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+    .about-text { align-self: center; font-size: clamp(1.2rem, 2vw, 1.6rem); max-width: 700px; }
     .about-text p { margin-top: 0; }
     .muted { color: var(--muted); }
-    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 42px; border-top: 1px solid var(--text); scroll-margin-top: 100px; }
-    .skill { border: 0; border-bottom: 1px solid var(--text); background: transparent; padding: 24px 20px 28px 0; min-height: 145px; }
-    .skill + .skill { padding-left: 20px; border-left: 1px solid var(--line); }
-    .skill h3 { margin: 0 0 14px; font-size: 1.15rem; letter-spacing: -.04em; }
-    .skill p { color: var(--muted); margin: 0; font: .8rem/1.6 "DM Mono", monospace; }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
     .filter, .catalog-toggle { border: 1px solid var(--text); background: transparent; color: var(--text); padding: 10px 13px; border-radius: 0; font: 500 .65rem/1 "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
     .filter.active, .filter:hover, .catalog-toggle:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
@@ -223,12 +219,6 @@
     main section[id] { scroll-margin-top: 100px; }
     .intro-skip { text-decoration: underline; text-underline-offset: .25em; }
     .btn-arrow { display: inline-block; margin-left: .55em; }
-    .about-mark { overflow: hidden; border: 1px solid var(--text); background: var(--surface); }
-    .about-mark span {
-      display: grid; place-items: center; width: min(80%, 280px); aspect-ratio: 1.6;
-      background: var(--accent); clip-path: polygon(12% 0, 100% 14%, 88% 100%, 0 83%);
-      transform: rotate(-8deg); font-size: clamp(3rem, 7vw, 6.4rem);
-    }
     .hero-orbit {
       position: absolute; top: 50%; left: 50%; width: min(76%, 340px); aspect-ratio: 1;
       opacity: 0; transform: translate(-50%, -50%); pointer-events: none;
@@ -263,9 +253,6 @@
       .hero-art { min-height: 280px; }
       main section:not(.hero) { padding: 76px 0; }
       .about-grid { grid-template-columns: 1fr; gap: 25px; }
-      .about-mark { min-height: 180px; }
-      .skills { grid-template-columns: 1fr; }
-      .skill + .skill { padding-left: 0; border-left: 0; }
       .projects { grid-template-columns: 1fr; }
       .section-head, .contact-panel { align-items: flex-start; flex-direction: column; }
       footer { flex-direction: column; }
@@ -339,7 +326,7 @@
     <nav class="wrap" aria-label="Main navigation">
       <a class="brand" href="index.html">MATIAZ<span>SARASI.</span></a>
       <div class="navlinks" id="navlinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
       </div>
       <div style="display:flex;gap:8px">
         <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme">☼ / ☾</button>
@@ -366,15 +353,10 @@
       <section id="about">
         <div class="section-head"><div><div class="eyebrow">01 / About</div><h2>A little<br>about me.</h2></div></div>
         <div class="about-grid">
-          <div class="about-mark" aria-hidden="true"><span>MSH</span></div>
+          <div class="about-mark"><img src="Mat.png" width="1024" height="1536" alt="Portrait of Matiaz Sarasi Huaman" loading="lazy"></div>
           <div class="about-text">
             <p>I'm Matiaz, a student exploring digital design and software development.</p>
             <p class="muted">I enjoy creating intuitive and interactive user experiences and solving problems through code.</p>
-            <div class="skills" id="skills">
-              <article class="skill"><h3>Web development</h3><p>HTML · CSS</p></article>
-              <article class="skill"><h3>Programming</h3><p>Python</p></article>
-              <article class="skill"><h3>Game development</h3><p>Unity · Python</p></article>
-            </div>
           </div>
         </div>
       </section>
