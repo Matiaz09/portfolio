@@ -80,6 +80,11 @@
     .about-mark img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
     .about-text { align-self: center; font-size: clamp(1.2rem, 2vw, 1.6rem); max-width: 700px; }
     .about-text p { margin-top: 0; }
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 42px; border-top: 1px solid var(--text); scroll-margin-top: 100px; }
+    .skill { border: 0; border-bottom: 1px solid var(--text); background: transparent; padding: 24px 20px 28px 0; min-height: 145px; }
+    .skill + .skill { padding-left: 20px; border-left: 1px solid var(--line); }
+    .skill h3 { margin: 0 0 14px; font-size: 1.15rem; letter-spacing: -.04em; }
+    .skill p { color: var(--muted); margin: 0; font: .8rem/1.6 "DM Mono", monospace; }
     .muted { color: var(--muted); }
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; }
     .filter, .catalog-toggle { border: 1px solid var(--text); background: transparent; color: var(--text); padding: 10px 13px; border-radius: 0; font: 500 .65rem/1 "DM Mono", monospace; letter-spacing: .04em; text-transform: uppercase; }
@@ -253,6 +258,8 @@
       .hero-art { min-height: 280px; }
       main section:not(.hero) { padding: 76px 0; }
       .about-grid { grid-template-columns: 1fr; gap: 25px; }
+      .skills { grid-template-columns: 1fr; }
+      .skill + .skill { padding-left: 0; border-left: 0; }
       .projects { grid-template-columns: 1fr; }
       .section-head, .contact-panel { align-items: flex-start; flex-direction: column; }
       footer { flex-direction: column; }
@@ -357,6 +364,11 @@
           <div class="about-text">
             <p>I'm Matiaz, a student exploring digital design and software development.</p>
             <p class="muted">I enjoy creating intuitive and interactive user experiences and solving problems through code.</p>
+            <div class="skills" id="skills">
+              <article class="skill"><h3>Web development</h3><p>HTML · CSS</p></article>
+              <article class="skill"><h3>Programming</h3><p>Python</p></article>
+              <article class="skill"><h3>Game development</h3><p>Unity · Python</p></article>
+            </div>
           </div>
         </div>
       </section>
