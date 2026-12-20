@@ -264,10 +264,20 @@
       .section-head, .contact-panel { align-items: flex-start; flex-direction: column; }
       footer { flex-direction: column; }
     }
-    .project-art { overflow: hidden; }
+    .project-art { position: relative; overflow: hidden; }
+    .project-card-preview {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: contain; background: #171717; opacity: 0;
+      pointer-events: none;
+    }
+    .project-card:has(.project-body:hover, .text-link:focus-visible) .project-card-preview { opacity: 1; }
+    @media (hover: none) {
+      .project-card-preview { opacity: 1; }
+    }
     .project-arrow { display: inline-block; }
     @media (prefers-reduced-motion: no-preference) {
       .project-art > span, .project-arrow { transition: transform .22s ease-out; }
+      .project-card-preview { transition: opacity .3s ease-out; }
       .project-card:hover .project-art > span,
       .project-card:focus-within .project-art > span { transform: scale(1.07); }
       .project-card:hover .project-arrow,
@@ -382,11 +392,11 @@
         </div>
         <div class="projects">
           <article class="project-card" data-category="software">
-            <div class="project-art" aria-hidden="true"><span>&lt;/&gt;</span></div>
+            <div class="project-art" aria-hidden="true"><span>&lt;/&gt;</span><img class="project-card-preview" src="portfolio_prototype/projects/photography-portfolio-preview.png" alt="" loading="lazy"></div>
             <div class="project-body"><div class="project-meta">Software development</div><h3>Photography portfolio</h3><p>A portfolio website for a wedding photographer.</p><a class="text-link" href="portfolio_prototype/projects/project-one.html">View project <span class="project-arrow" aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project-card" data-category="software">
-            <div class="project-art" aria-hidden="true"><span>✳</span></div>
+            <div class="project-art" aria-hidden="true"><span>✳</span><img class="project-card-preview" src="portfolio_prototype/projects/Phrasecruce-extension-demo.gif" alt="" loading="lazy"></div>
             <div class="project-body"><div class="project-meta">Software development</div><h3>Chrome Extension</h3><p>A Chrome extension for looking up words and translating selected text between English and Spanish from the right-click menu.</p><a class="text-link" href="portfolio_prototype/projects/project-two.html">View project <span class="project-arrow" aria-hidden="true">↗</span></a></div>
           </article>
         </div>
